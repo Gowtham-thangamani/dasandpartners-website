@@ -78,6 +78,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.static',
+                'das_app.context_processors.analytics',
             ],
         },
     },
@@ -208,3 +209,6 @@ CKEDITOR_CONFIGS = {
         'removeDialogTabs': 'image:advanced;link:advanced',
     },
 }
+
+# Google Analytics 4 measurement ID (e.g. G-XXXXXXXXXX). Empty = no tracking tag on the site.
+GA4_ID = os.getenv('GA4_ID', '').strip()

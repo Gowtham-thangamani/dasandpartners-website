@@ -16,3 +16,6 @@ EMAIL_PORT=587
 EMAIL_HOST_USER=no-reply@findmejoinme.com
 EMAIL_HOST_PASSWORD=your-email-password
 
+
+# Google Analytics 4 measurement ID for dasandpartners.com (G-...). Leave empty for no tracking.
+GA4_ID=
