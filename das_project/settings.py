@@ -79,6 +79,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.static',
                 'das_app.context_processors.analytics',
+                'das_app.seo.canonical',
             ],
         },
     },
@@ -212,3 +213,6 @@ CKEDITOR_CONFIGS = {
 
 # Google Analytics 4 measurement ID (e.g. G-XXXXXXXXXX). Empty = no tracking tag on the site.
 GA4_ID = os.getenv('GA4_ID', '').strip()
+
+# Canonical address used in <link rel="canonical">, og:url, robots.txt and sitemap.xml.
+SITE_URL = os.getenv('SITE_URL', 'https://www.dasandpartners.com').strip().rstrip('/')

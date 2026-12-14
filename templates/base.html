@@ -17,11 +17,27 @@
     <meta name="description" content="Das And Partners - Leading Engineering Consultants in Abu Dhabi, Dubai, and Sharjah. Specializing in design, supervision, BIM, and NOC permitting services.">
     <meta name="keywords" content="engineering consultants, Abu Dhabi, Dubai, BIM, NOC permitting, design and supervision">
     
+    <link rel="canonical" href="{{ CANONICAL_URL }}">
+    {% if request.path == '/' %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Das And Partners",
+        "url": "{{ SITE_URL }}/",
+        "logo": "{{ SITE_URL }}{% static 'assets/images/logo_sm.png' %}",
+        "email": "info@dasandpartnersengineering.com",
+        "telephone": "+971542323852",
+        "areaServed": "AE"
+    }
+    </script>
+    {% endif %}
+
     <!-- Open Graph Meta Tags for Social Media -->
     <meta property="og:title" content="Das And Partners - Engineering Consultants in Abu Dhabi">
     <meta property="og:description" content="Leading Engineering Consultants in Abu Dhabi, Dubai, and Sharjah">
     <meta property="og:image" content="https://www.dasandpartners.com/static/assets/images/favicon.png">
-    <meta property="og:url" content="https://www.dasandpartners.com">
+    <meta property="og:url" content="{{ CANONICAL_URL }}">
     <meta property="og:type" content="website">
     
     <!-- Twitter Card Meta Tags -->
