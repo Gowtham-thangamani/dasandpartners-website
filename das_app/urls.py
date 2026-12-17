@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from .views import *
 
 urlpatterns = [
@@ -54,18 +55,20 @@ urlpatterns = [
     # Unified expertise URL pattern
     path('expertise/<str:expertise_key>', unified_expertise, name='unified_expertise'),
 
-    # New Expertise URLs
-    path('highways-bridges', lambda request: unified_expertise(request, 'highways_bridges'), name='highways_bridges'),
-    path('transport-planning', lambda request: unified_expertise(request, 'transport_planning'), name='transport_planning'),
-    path('landscaping-public-realm', lambda request: unified_expertise(request, 'landscaping_public_realm'), name='landscaping_public_realm'),
-    path('urban-master-planning', lambda request: unified_expertise(request, 'urban_master_planning'), name='urban_master_planning'),
-    path('environmental', lambda request: unified_expertise(request, 'environmental'), name='environmental'),
-    path('industrial-design', lambda request: unified_expertise(request, 'industrial_design'), name='industrial_design'),
-    path('infrastructure-transport', lambda request: unified_expertise(request, 'infrastructure_transport'), name='infrastructure_transport'),
-    path('landscape', lambda request: unified_expertise(request, 'landscape'), name='landscape'),
-    path('land-surveying', lambda request: unified_expertise(request, 'land_surveying'), name='land_surveying'),
-    path('urban-master-planning-2', lambda request: unified_expertise(request, 'urban_master_planning_2'), name='urban_master_planning_2'),
-    path('process-engineering', lambda request: unified_expertise(request, 'process_engineering'), name='process_engineering'),
+    # Expertise areas listed on /our-expertise that have no page of their own yet: these
+    # send visitors back to /our-expertise (temporary redirect) instead of a 404.
+    # Add a complete EXPERTISE_DATA entry and switch the route to unified_expertise to publish one.
+    path('highways-bridges', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='highways_bridges'),
+    path('transport-planning', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='transport_planning'),
+    path('landscaping-public-realm', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='landscaping_public_realm'),
+    path('urban-master-planning', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='urban_master_planning'),
+    path('environmental', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='environmental'),
+    path('industrial-design', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='industrial_design'),
+    path('infrastructure-transport', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='infrastructure_transport'),
+    path('landscape', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='landscape'),
+    path('land-surveying', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='land_surveying'),
+    path('urban-master-planning-2', RedirectView.as_view(pattern_name='our_expertise', permanent=False), name='urban_master_planning_2'),
+    path('process-engineering', unified_expertise, {'expertise_key': 'process_engineering'}, name='process_engineering'),
 
     # Authentication URLs
     path('login/', login_view, name='login'),

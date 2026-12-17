@@ -8,7 +8,7 @@ from django.core.mail import send_mail
 from django.conf import settings
 from das_app.forms import ContactForm, HomePageForm, NewsForm, BlogForm, ProjectEnquiryForm, JobApplicationForm
 from django.contrib import messages
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.core.paginator import Paginator
 from django.contrib.auth import authenticate, logout
 from django.contrib.auth import login as auth_login
@@ -17,6 +17,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Blogs, News, Subscriber
 from .expertise_data import EXPERTISE_DATA
 from .ingest import forward_contact, forward_application
+from .page_meta import meta_for_blog, meta_for_expertise, meta_for_news
 
 # Create your views here.
 def home(request):
@@ -112,11 +113,12 @@ def blogs(request):
 
 def blog_details(request , slug):
     blog_obj = Blogs.objects.filter(slug=slug).first()
-    
+    if not blog_obj:
+        raise Http404('Blog not found')
+
     # Increment view count
-    if blog_obj:
-        blog_obj.view_count += 1
-        blog_obj.save(update_fields=['view_count'])
+    blog_obj.view_count += 1
+    blog_obj.save(update_fields=['view_count'])
     
     # Get related blogs from same category
     related_blogs = []
@@ -129,12 +131,15 @@ def blog_details(request , slug):
     context = {
         'blog_obj': blog_obj,
         'related_blogs': related_blogs,
+        **meta_for_blog(blog_obj),
     }
     return render(request, 'blog_details.html', context)
 
 def news_details(request, slug):
     news_obj = News.objects.filter(slug=slug).first()
-    
+    if not news_obj:
+        raise Http404('News item not found')
+
     # Get related news of same type
     related_news = []
     if news_obj:
@@ -145,6 +150,7 @@ def news_details(request, slug):
     context = {
         'news_obj': news_obj,
         'related_news': related_news,
+        **meta_for_news(news_obj),
     }
     return render(request, 'news_details.html', context)
     
@@ -368,47 +374,32 @@ def bim_services(request):
 def contract_administration(request):
     return render(request, 'contract_administration.html')
 
+# Every key expertise_template.html needs; an entry missing one is treated as not found.
+EXPERTISE_REQUIRED_FIELDS = (
+    'title', 'subtitle', 'hero_title', 'hero_description', 'hero_image', 'banner_image',
+    'badge_text', 'overview_subtitle', 'overview_description', 'detail_image', 'detail_title',
+    'detail_intro', 'services_image', 'services_description', 'services_overview',
+    'responsibilities_title', 'responsibilities_intro', 'additional_image', 'cta_title',
+    'cta_description', 'stats', 'services', 'responsibilities', 'additional_info_left',
+    'additional_info_right',
+)
+
+
 def unified_expertise(request, expertise_key):
     """
-    Unified view for all expertise pages using the template and data structure
+    Unified view for all expertise pages using the template and data structure.
+    Unknown keys, and entries missing a field the template needs, give a 404 (never a 500).
     """
-    if expertise_key in EXPERTISE_DATA:
-        expertise_data = EXPERTISE_DATA[expertise_key]
-        
-        # Prepare context for the template
-        context = {
-            'expertise_title': expertise_data['title'],
-            'expertise_subtitle': expertise_data['subtitle'],
-            'expertise_hero_title': expertise_data['hero_title'],
-            'expertise_hero_description': expertise_data['hero_description'],
-            'expertise_hero_image': expertise_data['hero_image'],
-            'expertise_banner_image': expertise_data['banner_image'],
-            'expertise_badge_text': expertise_data['badge_text'],
-            'expertise_overview_subtitle': expertise_data['overview_subtitle'],
-            'expertise_overview_description': expertise_data['overview_description'],
-            'expertise_detail_image': expertise_data['detail_image'],
-            'expertise_detail_title': expertise_data['detail_title'],
-            'expertise_detail_intro': expertise_data['detail_intro'],
-            'expertise_services_image': expertise_data['services_image'],
-            'expertise_services_description': expertise_data['services_description'],
-            'expertise_services_overview': expertise_data['services_overview'],
-            'expertise_responsibilities_title': expertise_data['responsibilities_title'],
-            'expertise_responsibilities_intro': expertise_data['responsibilities_intro'],
-            'expertise_additional_image': expertise_data['additional_image'],
-            'expertise_cta_title': expertise_data['cta_title'],
-            'expertise_cta_description': expertise_data['cta_description'],
-            'expertise_stats': expertise_data['stats'],
-            'expertise_services': expertise_data['services'],
-            'expertise_responsibilities': expertise_data['responsibilities'],
-            'expertise_additional_info_left': expertise_data['additional_info_left'],
-            'expertise_additional_info_right': expertise_data['additional_info_right'],
-            'expertise_conclusion': expertise_data.get('conclusion', ''),
-        }
-        
-        return render(request, 'expertise_template.html', context)
-    else:
-        # Handle case where expertise key doesn't exist
-        return redirect('our_expertise')
+    expertise_data = EXPERTISE_DATA.get(expertise_key)
+    if not expertise_data or any(f not in expertise_data for f in EXPERTISE_REQUIRED_FIELDS):
+        raise Http404('Unknown expertise page')
+
+    context = {
+        'expertise_' + f: expertise_data[f] for f in EXPERTISE_REQUIRED_FIELDS
+    }
+    context['expertise_conclusion'] = expertise_data.get('conclusion', '')
+    context.update(meta_for_expertise(expertise_data))
+    return render(request, 'expertise_template.html', context)
 
 def subscribe_newsletter(request):
     if request.method == 'POST':

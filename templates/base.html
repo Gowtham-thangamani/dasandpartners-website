@@ -10,11 +10,11 @@
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ GA4_ID }}');</script>
     {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% comment %} <title> {% block title %}Das And Partners Engineering Consultants in Abu Dhabi{% endblock %} </title> {% endcomment %}
-    <title> Das And Partners Engineering Consultants in Abu Dhabi </title>
+    {# PAGE_TITLE / PAGE_DESCRIPTION: das_app/page_meta.py (per URL name, or set by the view) #}
+    <title>{{ PAGE_TITLE }}</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Das And Partners - Leading Engineering Consultants in Abu Dhabi, Dubai, and Sharjah. Specializing in design, supervision, BIM, and NOC permitting services.">
+    <meta name="description" content="{{ PAGE_DESCRIPTION }}">
     <meta name="keywords" content="engineering consultants, Abu Dhabi, Dubai, BIM, NOC permitting, design and supervision">
     
     <link rel="canonical" href="{{ CANONICAL_URL }}">
@@ -34,17 +34,17 @@
     {% endif %}
 
     <!-- Open Graph Meta Tags for Social Media -->
-    <meta property="og:title" content="Das And Partners - Engineering Consultants in Abu Dhabi">
-    <meta property="og:description" content="Leading Engineering Consultants in Abu Dhabi, Dubai, and Sharjah">
-    <meta property="og:image" content="https://www.dasandpartners.com/static/assets/images/favicon.png">
+    <meta property="og:title" content="{{ PAGE_TITLE }}">
+    <meta property="og:description" content="{{ PAGE_DESCRIPTION }}">
+    <meta property="og:image" content="{{ SITE_URL }}/static/assets/images/favicon.png">
     <meta property="og:url" content="{{ CANONICAL_URL }}">
     <meta property="og:type" content="website">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Das And Partners - Engineering Consultants in Abu Dhabi">
-    <meta name="twitter:description" content="Leading Engineering Consultants in Abu Dhabi, Dubai, and Sharjah">
-    <meta name="twitter:image" content="https://www.dasandpartners.com/static/assets/images/favicon.png">
+    <meta name="twitter:title" content="{{ PAGE_TITLE }}">
+    <meta name="twitter:description" content="{{ PAGE_DESCRIPTION }}">
+    <meta name="twitter:image" content="{{ SITE_URL }}/static/assets/images/favicon.png">
 
     <!-- google fonts  -->
     <!-- <link rel="preconnect" href="https://fonts.googleapis.com/">
@@ -687,11 +687,11 @@
                 </div>
                 <div class="off-canvas-social-links">
                     <ul>
-                        <li><a href="https://dasandpartners.com"><i class="fab fa-facebook-f"></i></a></li>
-                        <li><a href="https://dasandpartners.com"><i class="fab fa-twitter"></i></a></li>
-                        <li><a href="https://dasandpartners.com"><i class="fab fa-instagram"></i></a></li>
-                        <li><a href="https://dasandpartners.com"><i class="fab fa-linkedin"></i></a></li>
-                        <li><a href="https://dasandpartners.com"><i class="fab fa-youtube"></i></a></li>
+                        <li><a href="https://www.dasandpartners.com/"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.dasandpartners.com/"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="https://www.dasandpartners.com/"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="https://www.dasandpartners.com/"><i class="fab fa-linkedin"></i></a></li>
+                        <li><a href="https://www.dasandpartners.com/"><i class="fab fa-youtube"></i></a></li>
                     </ul>
                 </div>
                 <div class="close-icon"><h3 class="nav01 side-box-bar">x</h3></div>
@@ -954,11 +954,11 @@
                             <p class="description">UAE's Top 5 Design & Supervision / Lead Consultant Ranked # 1 Authority Approval / NOC Permitting Consultant and Ranked # 1 BIM Specialist Consultant for Building, Road and Infrastructure Works and Petrochemical, Oil & Gas Projects</p>
                             <div class="footer-social-link">
                                 <ul>
-                                    <li><a href="https://dasandpartners.com"><i class="fab fa-facebook-f"></i></a></li>
-                                    <li><a href="https://dasandpartners.com"><i class="fab fa-twitter"></i></a></li>
-                                    <li><a href="https://dasandpartners.com"><i class="fab fa-instagram"></i></a></li>
-                                    <li><a href="https://dasandpartners.com"><i class="fab fa-linkedin"></i></a></li>
-                                    <li><a href="https://dasandpartners.com"><i class="fab fa-youtube"></i></a></li>
+                                    <li><a href="https://www.dasandpartners.com/"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="https://www.dasandpartners.com/"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="https://www.dasandpartners.com/"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="https://www.dasandpartners.com/"><i class="fab fa-linkedin"></i></a></li>
+                                    <li><a href="https://www.dasandpartners.com/"><i class="fab fa-youtube"></i></a></li>
                                 </ul>
                             </div>
                         </div>

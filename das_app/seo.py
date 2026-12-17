@@ -33,9 +33,10 @@ SITEMAP_PAGES = [
     ('leed_consultants', '0.7'), ('electrical_engineering_consultancy', '0.7'),
     ('csa_services', '0.7'), ('mep_services', '0.7'), ('eit_services', '0.7'),
     ('hsse_services', '0.7'), ('bim_services', '0.7'), ('contract_administration', '0.7'),
+    ('process_engineering', '0.7'),
 ]
-# Not listed: the /highways-bridges ... /process-engineering "expertise" URLs. On the live
-# site they redirect to /our-expertise or error, so they are not final 200 pages.
+# Not listed: the /highways-bridges ... /urban-master-planning-2 "expertise" URLs. They have
+# no page yet and redirect to /our-expertise, so they are not final 200 pages.
 
 
 def sitemap_paths():

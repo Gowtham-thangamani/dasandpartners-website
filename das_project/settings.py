@@ -55,6 +55,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # First, so bare-domain / http requests are 301'd to https://www.dasandpartners.com
+    # before anything else runs (see das_app/middleware.py; switch: CANONICAL_REDIRECT).
+    'das_app.middleware.CanonicalHostMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -80,6 +83,7 @@ TEMPLATES = [
                 'django.template.context_processors.static',
                 'das_app.context_processors.analytics',
                 'das_app.seo.canonical',
+                'das_app.page_meta.page_meta',
             ],
         },
     },
@@ -216,3 +220,10 @@ GA4_ID = os.getenv('GA4_ID', '').strip()
 
 # Canonical address used in <link rel="canonical">, og:url, robots.txt and sitemap.xml.
 SITE_URL = os.getenv('SITE_URL', 'https://www.dasandpartners.com').strip().rstrip('/')
+
+# 301 dasandpartners.com and http:// to SITE_URL (https://www.dasandpartners.com), keeping path
+# and query; /.well-known/ is exempt. Only the bare/www production host names are affected.
+# CANONICAL_REDIRECT=off turns the redirect off; FORCE_HTTPS=off keeps the www redirect but
+# skips the http -> https upgrade (emergency switch if HTTPS ever breaks).
+CANONICAL_REDIRECT = os.getenv('CANONICAL_REDIRECT', 'on').strip().lower() not in ('0', 'off', 'false', 'no')
+FORCE_HTTPS = os.getenv('FORCE_HTTPS', 'on').strip().lower() not in ('0', 'off', 'false', 'no')

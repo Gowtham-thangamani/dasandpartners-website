@@ -1022,10 +1022,29 @@ EXPERTISE_DATA = {
     
     'process_engineering': {
         'title': 'Process Engineering',
-        'subtitle': 'Comprehensive Process Engineering Solutions',
-        'description': 'Our process engineering expertise covers the complete spectrum of industrial process design, optimization, and implementation. We provide specialized solutions for complex manufacturing and industrial systems.',
-        'overview': 'Process engineering is the backbone of industrial operations, ensuring efficient, safe, and sustainable production processes. Our team combines advanced engineering principles with cutting-edge technology to deliver optimal process solutions.',
-        'key_services': [
+        'subtitle': 'Industrial Process Solutions',
+        'hero_title': 'Process Engineering Consultancy in Abu Dhabi',
+        'hero_description': 'We design, optimise and integrate industrial processes so that plants run efficiently, safely and sustainably, from early concept studies through detailed design and operational support.',
+        'hero_image': 'assets/images/experts/45.jpg',
+        'banner_image': 'assets/images/our_expertise/expertise_details/oil-and-gas.jpg',
+        'badge_text': 'Safe & Efficient Processes',
+        'overview_subtitle': 'Process engineering is the backbone of industrial operations, ensuring efficient, safe and sustainable production.',
+        'overview_description': 'Our process engineering expertise covers the complete spectrum of industrial process design, optimisation and implementation. Our team combines sound engineering principles with modern simulation tools to deliver process solutions for complex manufacturing, utility and industrial systems.',
+        'detail_image': 'assets/images/our_expertise/expertise_details/oil-and-gas-abudhabi.jpg',
+        'detail_title': 'Process Engineering Services in Abu Dhabi',
+        'detail_intro': 'Specialised process engineering services for industrial, manufacturing and utility facilities across the UAE.',
+        'services_image': 'assets/images/our_expertise/expertise_details/oil-and-gas-services.jpg',
+        'services_description': 'Process design, simulation, safety and optimisation services that improve performance across the plant lifecycle.',
+        'services_overview': 'We work alongside our civil, structural, MEP and instrumentation teams so that process requirements are reflected in every discipline of the project.',
+        'responsibilities_title': 'Process Engineering Responsibilities',
+        'responsibilities_intro': 'Our process engineers take responsibility for the technical integrity of the process from concept to operation.',
+        'additional_image': 'assets/images/our_expertise/expertise_details/oil-and-gas-s.jpg',
+        'cta_title': 'Ready to Optimise Your Process?',
+        'cta_description': 'Let\'s discuss how our process engineering expertise can improve the efficiency, safety and sustainability of your facility.',
+        'stats': [
+            {'number': 25, 'label': 'Years Experience'},
+        ],
+        'services': [
             {
                 'title': 'Process Design & Development',
                 'description': 'Comprehensive process design from concept to implementation, ensuring optimal efficiency and safety.'
@@ -1065,6 +1084,56 @@ EXPERTISE_DATA = {
             {
                 'title': 'Computational & Advanced Process Engineering',
                 'description': 'Advanced computational methods and cutting-edge process engineering solutions.'
+            }
+        ],
+        'responsibilities': [
+            {
+                'title': 'Process Flow Diagrams',
+                'description': 'Developing process flow diagrams (PFDs) and heat and material balances that define the process basis.'
+            },
+            {
+                'title': 'P&ID Development',
+                'description': 'Preparing piping and instrumentation diagrams (P&IDs) in coordination with instrumentation and piping teams.'
+            },
+            {
+                'title': 'Equipment Sizing and Specification',
+                'description': 'Sizing pumps, vessels, heat exchangers and other process equipment and preparing datasheets.'
+            },
+            {
+                'title': 'Hazard Studies',
+                'description': 'Supporting HAZID, HAZOP and other process safety reviews and closing out their actions.'
+            },
+            {
+                'title': 'Regulatory Compliance',
+                'description': 'Making sure process designs meet applicable UAE codes, standards and environmental requirements.'
+            },
+            {
+                'title': 'Commissioning Support',
+                'description': 'Supporting pre-commissioning, commissioning and start-up of new and modified process units.'
+            }
+        ],
+        'additional_info_left': [
+            {
+                'title': 'Energy Efficiency',
+                'description': 'Identifying heat-integration and energy-recovery opportunities that lower operating costs.'
+            },
+            {
+                'title': 'Debottlenecking',
+                'description': 'Studying existing units to remove capacity constraints and increase throughput.'
+            }
+        ],
+        'additional_info_right': [
+            {
+                'title': 'Waste Minimisation',
+                'description': 'Designing processes that reduce emissions, effluents and waste at the source.'
+            },
+            {
+                'title': 'Operational Reliability',
+                'description': 'Improving process stability and reliability through better design and control strategies.'
+            },
+            {
+                'title': 'Lifecycle Support',
+                'description': 'Supporting facilities from feasibility through design, construction and operation.'
             }
         ],
         'conclusion': 'Our process engineering expertise ensures your industrial processes are designed, optimized, and implemented to the highest standards of efficiency, safety, and sustainability.'
