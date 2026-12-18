@@ -273,3 +273,66 @@ class ExpertisePageTests(TestCase):
         r = self.client.get('/highways-bridges')
         self.assertEqual(r.status_code, 302)
         self.assertEqual(r['Location'], reverse('our_expertise'))
+
+
+class SyncPostsCommandTests(TestCase):
+    """content_posts/*.json -> Blogs rows on deploy (create-only)."""
+
+    def setUp(self):
+        import json, os, tempfile
+        self.tmp = tempfile.mkdtemp()
+        self.media = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.tmp, 'images', 'blogs'))
+        with open(os.path.join(self.tmp, 'images', 'blogs', 'test-post.jpg'), 'wb') as fh:
+            fh.write(b'\xff\xd8\xff\xd9')
+        self.post = {'slug': 'test-post', 'title': 'Test Post', 'category': 'Regulations',
+                     'tags': 'A, B', 'added_date': '2026-12-17T09:00:00+04:00', 'read_time': 9,
+                     'is_published': True, 'featured': False, 'meta_title': 'Meta T',
+                     'meta_description': 'Meta D', 'meta_keywords': 'k', 'excerpt': 'Ex',
+                     'image': 'blogs/test-post.jpg', 'content': '<p>Hello</p>'}
+        with open(os.path.join(self.tmp, 'test-post.json'), 'w', encoding='utf-8') as fh:
+            json.dump(self.post, fh)
+        with open(os.path.join(self.tmp, 'broken.json'), 'w', encoding='utf-8') as fh:
+            fh.write('{not json')
+
+    def run_cmd(self, *extra):
+        from io import StringIO
+        from django.core.management import call_command
+        out = StringIO()
+        with self.settings(MEDIA_ROOT=self.media):
+            call_command('sync_posts', '--path', self.tmp, *extra, stdout=out, stderr=StringIO())
+        return out.getvalue()
+
+    def test_creates_post_and_copies_image(self):
+        import os
+        from das_app.models import Blogs
+        self.run_cmd()
+        b = Blogs.objects.get(slug='test-post')
+        self.assertEqual((b.title, b.read_time, b.category.name, b.image.name),
+                         ('Test Post', 9, 'Regulations', 'blogs/test-post.jpg'))
+        self.assertTrue(os.path.exists(os.path.join(self.media, 'blogs', 'test-post.jpg')))
+
+    def test_existing_post_is_never_overwritten(self):
+        from das_app.models import Blogs
+        self.run_cmd()
+        Blogs.objects.filter(slug='test-post').update(title='Edited in admin')
+        out = self.run_cmd()
+        self.assertEqual(Blogs.objects.get(slug='test-post').title, 'Edited in admin')
+        self.assertIn('0 created, 1 already present', out)
+
+    def test_dry_run_writes_nothing(self):
+        from das_app.models import Blogs
+        self.run_cmd('--dry-run')
+        self.assertFalse(Blogs.objects.filter(slug='test-post').exists())
+
+    def test_repo_posts_are_valid(self):
+        import glob, json, os
+        from django.conf import settings
+        folder = os.path.join(settings.BASE_DIR, 'content_posts')
+        for path in glob.glob(os.path.join(folder, '*.json')):
+            with open(path, encoding='utf-8') as fh:
+                post = json.load(fh)
+            self.assertEqual(os.path.basename(path), post['slug'] + '.json')
+            self.assertTrue(os.path.exists(os.path.join(folder, 'images', post['image'])), path)
+            self.assertLessEqual(len(post['meta_title']), 60)
+            self.assertNotIn('</body>', post['content'])
