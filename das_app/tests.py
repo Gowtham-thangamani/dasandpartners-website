@@ -36,6 +36,13 @@ class Ga4TagOnPagesTests(TestCase):
 
 @override_settings(SITE_URL='https://www.dasandpartners.com')
 class SeoFilesTests(TestCase):
+    def test_indexnow_key_file(self):
+        from das_app.seo import INDEXNOW_KEY
+        r = self.client.get('/%s.txt' % INDEXNOW_KEY, HTTP_HOST='www.dasandpartners.com', secure=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.content.decode(), INDEXNOW_KEY)
+        self.assertTrue(r['Content-Type'].startswith('text/plain'))
+
     def test_robots_txt(self):
         r = self.client.get('/robots.txt')
         self.assertEqual(r.status_code, 200)

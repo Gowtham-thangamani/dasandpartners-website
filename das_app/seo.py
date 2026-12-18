@@ -88,3 +88,10 @@ def robots_txt(request):
 def canonical(request):
     """Template context: CANONICAL_URL (SITE_URL + path, query string dropped) and SITE_URL."""
     return {'CANONICAL_URL': site_url() + request.path, 'SITE_URL': site_url()}
+
+# IndexNow (Bing, Yandex, etc.): the key file must be served at /<key>.txt
+INDEXNOW_KEY = '61e8ab87dbc3f58009365143fa8e5537'
+
+
+def indexnow_key(request):
+    return HttpResponse(INDEXNOW_KEY, content_type='text/plain')

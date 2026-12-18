@@ -19,11 +19,12 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
-from das_app.seo import robots_txt, sitemap_xml
+from das_app.seo import robots_txt, sitemap_xml, indexnow_key, INDEXNOW_KEY
 
 urlpatterns = [
     path('robots.txt', robots_txt, name='robots_txt'),
     path('sitemap.xml', sitemap_xml, name='sitemap_xml'),
+    path(f'{INDEXNOW_KEY}.txt', indexnow_key, name='indexnow_key'),
     path('admin/', admin.site.urls),
     path('', include('das_app.urls')),
     path('captcha/', include('captcha.urls')),
