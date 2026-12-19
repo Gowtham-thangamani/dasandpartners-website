@@ -1,0 +1,27 @@
+{# Shared styles for the SEO content blocks (home + city pages). Scoped with .seo- #}
+<style>
+.seo-block{padding:60px 0;background:#fff;color:#333}
+.seo-block.seo-alt{background:linear-gradient(135deg,#f8f9fa 0%,#e6f2ec 100%)}
+.seo-block .seo-h2{font-size:2rem;font-weight:800;color:#148255;line-height:1.25;margin-bottom:18px}
+.seo-block .seo-h3{font-size:1.2rem;font-weight:700;color:#148255;margin:22px 0 8px}
+.seo-block p,.seo-block li{font-size:1.05rem;line-height:1.8;color:#444}
+.seo-answer{background:#f8f9fa;border-left:4px solid #148255;border-radius:10px;padding:24px 28px;font-size:1.15rem;line-height:1.8;color:#1d3b2f;margin-bottom:28px}
+.seo-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.seo-facts li{background:#fff;border:1px solid rgba(20,130,85,.18);border-radius:10px;padding:14px 16px;font-weight:600;color:#148255}
+.seo-facts li i{margin-right:8px;color:#1ec28b}
+.seo-list{padding-left:1.2rem}
+.seo-list li{margin-bottom:10px}
+.seo-steps{counter-reset:seo-step;list-style:none;padding:0}
+.seo-steps li{counter-increment:seo-step;position:relative;padding:4px 0 14px 52px}
+.seo-steps li::before{content:counter(seo-step);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:#148255;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.seo-links{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.seo-links a{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid #148255;color:#148255;font-weight:600;text-decoration:none}
+.seo-links a:hover{background:#148255;color:#fff}
+.seo-office{background:#fff;border:1px solid rgba(20,130,85,.18);border-radius:12px;padding:24px 28px}
+.seo-office a{color:#148255;font-weight:600}
+.seo-faq-item{border-bottom:1px solid rgba(20,130,85,.15);padding:16px 0}
+.seo-faq-item:last-child{border-bottom:0}
+.seo-faq-q{font-size:1.15rem;font-weight:700;color:#148255;margin:0 0 6px}
+.seo-faq-a{margin:0}
+@media (max-width:768px){.seo-block{padding:40px 0}.seo-block .seo-h2{font-size:1.6rem}.seo-answer{font-size:1.05rem;padding:18px 20px}}
+</style>

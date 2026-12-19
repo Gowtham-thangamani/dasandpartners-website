@@ -1,6 +1,7 @@
 from django.urls import path
 from django.views.generic import RedirectView
 from .views import *
+from .views import city_page
 
 urlpatterns = [
     path('', home, name='home'),
@@ -37,6 +38,12 @@ urlpatterns = [
     path('mall-management-consultants', mall_management_consultants, name='mall_management_consultants'),
     path('leed-consultants', leed_consultants, name='leed_consultants'),
     path('electrical-engineering-consultancy', electrical_engineering_consultancy, name='electrical_engineering_consultancy'),
+
+    # City landing pages (client guides). The sister site www.dasandpartnersengineering.com has its
+    # own /engineering-consultancy-<city> pages; these are written separately and link to them.
+    path('engineering-consultants-dubai', city_page('dubai'), name='engineering_consultants_dubai'),
+    path('engineering-consultants-abu-dhabi', city_page('abu-dhabi'), name='engineering_consultants_abu_dhabi'),
+    path('engineering-consultants-sharjah', city_page('sharjah'), name='engineering_consultants_sharjah'),
 
     path('life', life_at_dap, name='life_at_dap'),
 

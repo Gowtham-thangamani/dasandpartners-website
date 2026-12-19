@@ -34,6 +34,8 @@ SITEMAP_PAGES = [
     ('csa_services', '0.7'), ('mep_services', '0.7'), ('eit_services', '0.7'),
     ('hsse_services', '0.7'), ('bim_services', '0.7'), ('contract_administration', '0.7'),
     ('process_engineering', '0.7'),
+    ('engineering_consultants_dubai', '0.8'), ('engineering_consultants_abu_dhabi', '0.8'),
+    ('engineering_consultants_sharjah', '0.8'),
 ]
 # Not listed: the /highways-bridges ... /urban-master-planning-2 "expertise" URLs. They have
 # no page yet and redirect to /our-expertise, so they are not final 200 pages.
@@ -101,6 +103,9 @@ def indexnow_key(request):
 LLMS_PAGES = [
     ('home', 'Home'), ('about', 'About DAS & Partners'), ('our_expertise', 'Our expertise'),
     ('our_work', 'Projects'), ('contact', 'Contact and offices'),
+    ('engineering_consultants_dubai', 'Engineering consultants in Dubai: client guide'),
+    ('engineering_consultants_abu_dhabi', 'Engineering consultants in Abu Dhabi: client guide'),
+    ('engineering_consultants_sharjah', 'Engineering consultants in Sharjah: client guide'),
     ('architectural_engineering', 'Architectural engineering'), ('structural_engineering', 'Structural engineering'),
     ('mep_engineering', 'MEP engineering'), ('infrastructure', 'Infrastructure engineering'),
     ('oil_and_gas_engineering', 'Oil and gas engineering'), ('project_management', 'Project management'),

@@ -18,6 +18,7 @@ from .models import Blogs, News, Subscriber
 from .expertise_data import EXPERTISE_DATA
 from .ingest import forward_contact, forward_application
 from .page_meta import meta_for_blog, meta_for_expertise, meta_for_news
+from .seo_content import CITY_FAQ, HOME_FAQ, faq_context
 
 # Create your views here.
 def home(request):
@@ -58,6 +59,7 @@ def home(request):
         'latest_blogs': latest_blogs,
         'project_news': project_news,
         'overall_news': overall_news,
+        **faq_context(HOME_FAQ),
     }
     return render(request, 'index.html', context)
 
@@ -81,6 +83,16 @@ def our_expertise(request):
         'expertise_areas': ALL_EXPERTISE_AREAS
     }
     return render(request, 'our_expertise.html', context)
+
+def city_page(city):
+    """View for /engineering-consultants-<city>: its own template plus that city's FAQ."""
+    template = 'engineering_consultants_%s.html' % city.replace('-', '_')
+    context = faq_context(CITY_FAQ[city])
+
+    def view(request):
+        return render(request, template, context)
+    return view
+
 
 def our_work(request):
     return render(request, 'our_work.html')

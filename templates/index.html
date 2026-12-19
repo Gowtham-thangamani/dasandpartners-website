@@ -50,9 +50,10 @@
                         Welcome to Das And Partners
                     </div>
                     
-                    <h1 class="hero-title">
-                        UAE's Fastest Growing Engineering Consultant
+                    <h1 class="hero-title seo-hero-h1">
+                        Top Engineering Consultancy in Dubai, Abu Dhabi &amp; Sharjah
                     </h1>
+                    <p class="hero-subtitle seo-hero-tagline">UAE's Fastest Growing Engineering Consultant</p>
                     
                     <p class="hero-subtitle">
                         UAE's Top 5 Best Design and Supervision Consultant, #Ranked 1 Authority Approval/NOC Permitting Consultant & # Ranked 1 BIM Specialist Consultant
@@ -95,6 +96,36 @@
     </div>
 </section>
 
+
+{% include 'partials/seo_styles.html' %}
+<style>
+.hero-title.seo-hero-h1{font-size:3.6rem}
+.seo-hero-tagline{font-size:1.6rem;font-weight:700;margin-bottom:1rem}
+@media (max-width:1200px){.hero-title.seo-hero-h1{font-size:3rem}}
+@media (max-width:768px){.hero-title.seo-hero-h1{font-size:2.2rem}.seo-hero-tagline{font-size:1.2rem}}
+</style>
+
+<!-- Answer-first summary + key facts (SEO / AI answers) -->
+<section class="seo-block" id="about-das-summary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-lg-11 col-12">
+                <h2 class="seo-h2">Choosing an engineering consultancy in Dubai, Abu Dhabi and Sharjah</h2>
+                <p class="seo-answer">There is no single best engineering consultancy in Dubai, Abu Dhabi or Sharjah: the right choice depends on your project type, the authorities involved and the disciplines you need in one team. DAS &amp; Partners, founded in Abu Dhabi in 2014, is a multidisciplinary consultancy with offices in all three emirates, 125+ engineers and ISO 9001 certification.</p>
+                <h3 class="seo-h3">Key facts about DAS &amp; Partners</h3>
+                <ul class="seo-facts">
+                    <li><i class="fas fa-flag"></i>Founded in Abu Dhabi in 2014</li>
+                    <li><i class="fas fa-building"></i>Offices in Abu Dhabi, Dubai and Sharjah since 2017, plus Al Ain, Fujairah and the USA</li>
+                    <li><i class="fas fa-users"></i>125+ engineers across in-house disciplines</li>
+                    <li><i class="fas fa-project-diagram"></i>2,500+ projects in 15+ countries</li>
+                    <li><i class="fas fa-certificate"></i>ISO 9001 certified quality management</li>
+                    <li><i class="fas fa-check-circle"></i>Registered and approved by Dubai Municipality across all engineering disciplines</li>
+                </ul>
+                <p style="margin-top:20px">Recent roles include BIM specialist consultant on the Midfield Terminal Building at Abu Dhabi International Airport, design consultant for the DIFC pedestrian bridge from Gate Village to Daman Tower, and lead consultant for a mid-rise building on Palm Jumeirah. More are listed on the <a href="{% url 'our_work' %}">Our Work</a> page.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- ========================================== End Company Overview Section ================================================ -->
 <!-- Company Overview Section -->
@@ -2120,6 +2151,29 @@
                     <i class="fas fa-arrow-right"></i>
                     <div class="btn-glow"></div>
                 </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How to choose + FAQ (SEO / AI answers; FAQ text from das_app/seo_content.py) -->
+<section class="seo-block seo-alt" id="how-to-choose">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-lg-11 col-12">
+                <h2 class="seo-h2">How to choose among the top engineering consultancies and firms in Dubai, Abu Dhabi and Sharjah</h2>
+                <p>Engineering consultancies in Abu Dhabi, Dubai and Sharjah work under different authorities, so a firm that is strong in one emirate is not automatically the right one in another. Whether you are comparing engineering firms in the UAE for a villa, a tower or an industrial facility, judge every name on your shortlist against the same five points.</p>
+                <ul class="seo-list">
+                    <li><strong>Authority experience in your emirate.</strong> Dubai projects go through DM, DDA or Trakhees, together with Dubai Civil Defence, DEWA and RTA. Abu Dhabi projects go through DMT/ADM, ADCD, TAQA/ADDC and Estidama, plus ADNOC, KEZAD or ICAD on industrial sites. Sharjah projects go through Sharjah Municipality, Sharjah Civil Defence and SEWA.</li>
+                    <li><strong>In-house disciplines.</strong> Architects and structural, MEP and infrastructure engineers in one team leave fewer gaps between drawings.</li>
+                    <li><strong>ISO 9001.</strong> A certified quality system shows that design checks and document control are audited.</li>
+                    <li><strong>Project record.</strong> Ask for completed projects of your type and the role the firm held: lead consultant, design consultant or BIM consultant.</li>
+                    <li><strong>Supervision to completion.</strong> Confirm who supervises on site and who closes out the completion certificate.</li>
+                </ul>
+                <p>The same questions work when you weigh engineering companies in Abu Dhabi that offer design-and-build against independent consultants. Top engineering consultants in the UAE answer them with project names and references rather than slogans, and a leading engineering consultancy will say plainly when a project falls outside its experience. For city-by-city guidance, see our pages on <a href="{% url 'engineering_consultants_dubai' %}">engineering consultants in Dubai</a>, <a href="{% url 'engineering_consultants_abu_dhabi' %}">Abu Dhabi</a> and <a href="{% url 'engineering_consultants_sharjah' %}">Sharjah</a>.</p>
+
+                <h2 class="seo-h2" style="margin-top:40px">Frequently asked questions</h2>
+                {% include 'partials/seo_faq.html' %}
             </div>
         </div>
     </div>

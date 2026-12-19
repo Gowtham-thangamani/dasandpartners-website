@@ -107,7 +107,10 @@ class CanonicalAndHomeTests(TestCase):
         self.assertIn('<link rel="canonical" href="https://www.dasandpartners.com/">', html)
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         orgs = [json.loads(b) for b in blocks]
-        self.assertTrue(any(o.get('@type') == 'Organization' and o.get('url') == 'https://www.dasandpartners.com/' for o in orgs))
+        def types(o):
+            t = o.get('@type')
+            return t if isinstance(t, list) else [t]
+        self.assertTrue(any('Organization' in types(o) and o.get('url') == 'https://www.dasandpartners.com/' for o in orgs))
 
     def test_schema_only_on_home(self):
         html = self.client.get('/about-us').content.decode()
@@ -201,6 +204,7 @@ class PageTitleTests(TestCase):
         'renewable_energy_consultants', 'mall_management_consultants', 'leed_consultants',
         'electrical_engineering_consultancy', 'csa_services', 'mep_services', 'eit_services',
         'hsse_services', 'bim_services', 'contract_administration', 'process_engineering', 'login',
+        'engineering_consultants_dubai', 'engineering_consultants_abu_dhabi', 'engineering_consultants_sharjah',
     ]
 
     @staticmethod
@@ -356,3 +360,90 @@ class SyncPostsCommandTests(TestCase):
             self.assertTrue(os.path.exists(os.path.join(folder, 'images', post['image'])), path)
             self.assertLessEqual(len(post['meta_title']), 60)
             self.assertNotIn('</body>', post['content'])
+
+
+def _ld_blocks(html):
+    import json, re
+    return [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+
+
+def _visible_faq(html):
+    import html as htmllib, re
+    qs = re.findall(r'<h3 class="seo-faq-q">(.*?)</h3>', html, re.S)
+    ans = re.findall(r'<p class="seo-faq-a">(.*?)</p>', html, re.S)
+    clean = lambda x: htmllib.unescape(' '.join(x.split()))
+    return [(clean(q), clean(a)) for q, a in zip(qs, ans)]
+
+
+class FaqSchemaMixin:
+    def assert_faq_matches(self, html, expected):
+        faq = [b for b in _ld_blocks(html) if b.get('@type') == 'FAQPage']
+        self.assertEqual(len(faq), 1)
+        schema = [(e['name'], e['acceptedAnswer']['text']) for e in faq[0]['mainEntity']]
+        visible = _visible_faq(html)
+        self.assertEqual(visible, schema)
+        self.assertEqual(schema, list(expected))
+
+    def assert_one_document_end(self, html):
+        for tag in ('</head>', '</body>', '</html>'):
+            self.assertEqual(html.count(tag), 1, tag)
+
+
+@override_settings(SITE_URL='https://www.dasandpartners.com')
+class HomeSeoTests(FaqSchemaMixin, TestCase):
+    def test_home_title_h1_and_faq(self):
+        import re
+        from das_app.seo_content import HOME_FAQ
+        r = self.client.get('/')
+        self.assertEqual(r.status_code, 200)
+        html = r.content.decode()
+        self.assertIn('<title>Top Engineering Consultancy in the UAE | Das And Partners</title>', html)
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S).group(1)
+        for city in ('Dubai', 'Abu Dhabi', 'Sharjah'):
+            self.assertIn(city, h1)
+        self.assert_faq_matches(html, HOME_FAQ)
+        self.assert_one_document_end(html)
+        org = [b for b in _ld_blocks(html) if 'Organization' in (b.get('@type') or [])][0]
+        self.assertEqual(org['foundingDate'], '2014')
+        self.assertEqual(org['address']['addressLocality'], 'Abu Dhabi')
+        self.assertNotIn('aggregateRating', org)
+
+    def test_about_and_our_work_titles(self):
+        about = self.client.get(reverse('about')).content.decode()
+        self.assertIn('<title>About Our Engineering Consultancy Firm | Das And Partners</title>', about)
+        self.assertIn('Engineering Consultancy Firm in Abu Dhabi', about)
+        self.assertNotIn('display: none; visibility: hidden', about)
+        work = self.client.get(reverse('our_work')).content.decode()
+        self.assertIn('<title>Engineering Projects in Abu Dhabi &amp; UAE | Das And Partners</title>', work)
+
+
+@override_settings(SITE_URL='https://www.dasandpartners.com')
+class CityPageTests(FaqSchemaMixin, TestCase):
+    CITIES = [
+        ('engineering_consultants_dubai', '/engineering-consultants-dubai', 'dubai', 'Dubai'),
+        ('engineering_consultants_abu_dhabi', '/engineering-consultants-abu-dhabi', 'abu-dhabi', 'Abu Dhabi'),
+        ('engineering_consultants_sharjah', '/engineering-consultants-sharjah', 'sharjah', 'Sharjah'),
+    ]
+
+    def test_city_pages(self):
+        import re
+        from das_app.seo_content import CITY_FAQ
+        sitemap = self.client.get('/sitemap.xml').content.decode()
+        llms = self.client.get('/llms.txt').content.decode()
+        for name, path, key, city in self.CITIES:
+            self.assertEqual(reverse(name), path)
+            r = self.client.get(path)
+            self.assertEqual(r.status_code, 200, path)
+            html = r.content.decode()
+            self.assertIn(f'<title>Best Engineering Consultants in {city} | Das And Partners</title>', html)
+            self.assertEqual(len(re.findall(r'<h1[\s>]', html)), 1, path)
+            self.assert_faq_matches(html, CITY_FAQ[key])
+            self.assertEqual(len(CITY_FAQ[key]), 6)
+            crumbs = [b for b in _ld_blocks(html) if b.get('@type') == 'BreadcrumbList']
+            self.assertEqual(len(crumbs), 1, path)
+            self.assertEqual(crumbs[0]['itemListElement'][-1]['item'], 'https://www.dasandpartners.com' + path)
+            self.assert_one_document_end(html)
+            sister = 'https://www.dasandpartnersengineering.com/engineering-consultancy-' + key
+            self.assertEqual(html.count(sister), 1, path)
+            self.assertIn(f'<loc>https://www.dasandpartners.com{path}</loc>', sitemap)
+            self.assertIn(f'(https://www.dasandpartners.com{path})', llms)

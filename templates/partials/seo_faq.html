@@ -1,0 +1,12 @@
+{# Visible FAQ + FAQPage JSON-LD, both from the same list (das_app/seo_content.py). #}
+<div class="seo-faq">
+{% for item in faqs %}
+    <div class="seo-faq-item">
+        <h3 class="seo-faq-q">{{ item.q }}</h3>
+        <p class="seo-faq-a">{{ item.a }}</p>
+    </div>
+{% endfor %}
+</div>
+<script type="application/ld+json">
+{{ faq_jsonld }}
+</script>
