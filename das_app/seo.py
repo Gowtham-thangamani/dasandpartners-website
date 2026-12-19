@@ -95,3 +95,47 @@ INDEXNOW_KEY = '61e8ab87dbc3f58009365143fa8e5537'
 
 def indexnow_key(request):
     return HttpResponse(INDEXNOW_KEY, content_type='text/plain')
+
+
+# llms.txt: a plain-text summary of the site for AI assistants and AI search (https://llmstxt.org).
+LLMS_PAGES = [
+    ('home', 'Home'), ('about', 'About DAS & Partners'), ('our_expertise', 'Our expertise'),
+    ('our_work', 'Projects'), ('contact', 'Contact and offices'),
+    ('architectural_engineering', 'Architectural engineering'), ('structural_engineering', 'Structural engineering'),
+    ('mep_engineering', 'MEP engineering'), ('infrastructure', 'Infrastructure engineering'),
+    ('oil_and_gas_engineering', 'Oil and gas engineering'), ('project_management', 'Project management'),
+    ('villa_design', 'Villa design'), ('villa_design_abu_dhabi', 'Villa design in Abu Dhabi'),
+    ('interior_design', 'Interior design'), ('bim_services', 'BIM services'),
+    ('lead_consultant', 'Lead consultant'), ('architect_of_record', 'Architect of record'),
+    ('contract_cost_consultancy', 'Cost consultancy'), ('renewable_energy_consultants', 'Renewable energy consultants'),
+    ('leed_consultants', 'LEED consultants'), ('electrical_engineering_consultancy', 'Electrical engineering'),
+    ('csa_services', 'Civil and structural (CSA) services'), ('facilities_management_consultancy', 'Facilities management'),
+    ('blogs', 'Blog'), ('news', 'News'),
+]
+
+
+def llms_txt(request):
+    base = site_url()
+    lines = [
+        '# DAS & Partners Engineering Consultancy',
+        '',
+        '> Multidisciplinary engineering consultancy founded in Abu Dhabi in 2014, with offices in '
+        'Abu Dhabi, Dubai and Sharjah. 125+ engineers and 2,500+ projects across 15+ countries. '
+        'Services: architecture, structural, MEP, infrastructure, BIM, project management, '
+        'authority approvals and site supervision across the UAE. ISO 9001 certified.',
+        '',
+        '## Key pages',
+    ]
+    for name, label in LLMS_PAGES:
+        try:
+            lines.append(f'- [{label}]({base}{reverse(name)})')
+        except NoReverseMatch:
+            continue
+    posts = Blogs.objects.filter(is_published=True, added_date__lte=timezone.now()).order_by('-added_date')[:25]
+    posts = [b for b in posts if b.slug]
+    if posts:
+        lines += ['', '## Latest articles']
+        for b in posts:
+            lines.append(f'- [{b.title}]({base}{reverse("blog_details", args=[b.slug])})')
+    lines += ['', '## Related', '- [DAS & Partners Engineering (main engineering site)](https://www.dasandpartnersengineering.com/)', '']
+    return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')

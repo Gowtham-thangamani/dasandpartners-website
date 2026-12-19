@@ -43,6 +43,19 @@ class SeoFilesTests(TestCase):
         self.assertEqual(r.content.decode(), INDEXNOW_KEY)
         self.assertTrue(r['Content-Type'].startswith('text/plain'))
 
+    def test_llms_txt_lists_pages_and_published_blogs_only(self):
+        from das_app.models import Blogs
+        Blogs.objects.create(title='Live post', slug='live-post', image='blogs/x.jpg', is_published=True)
+        Blogs.objects.create(title='Draft post', slug='draft-post', image='blogs/x.jpg', is_published=False)
+        r = self.client.get('/llms.txt')
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r['Content-Type'].startswith('text/plain'))
+        body = r.content.decode()
+        self.assertTrue(body.startswith('# DAS & Partners Engineering Consultancy'))
+        self.assertIn('https://www.dasandpartners.com/', body)
+        self.assertIn('/blog/live-post', body)
+        self.assertNotIn('draft-post', body)
+
     def test_robots_txt(self):
         r = self.client.get('/robots.txt')
         self.assertEqual(r.status_code, 200)
