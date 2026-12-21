@@ -3,7 +3,26 @@ from django.views.generic import RedirectView
 from .views import *
 from .views import city_page
 
+# Old addresses whose content was lost with the previous server. Google still visits them, so each
+# one goes to the closest live page. If a post is ever restored under the same slug, remove its line
+# here, because these routes are matched before the news and blog pages.
+RETIRED_ADDRESSES = {
+    'index.html': '/',
+    'news/january-2025': '/news',
+    'news/february-2025': '/news',
+    'news/march-2025': '/news',
+    'news/april-2025': '/news',
+    'news/may-2025': '/news',
+    'news/das-partners-every-milestone-is-powered': '/news',
+    'blog/economic-engineering-design-smart-projects': '/blogs',
+    'blog/enhancing-areas-with-the-finest-architectural': '/blogs',
+    'blog/safe-engineering-design-protecting-lives': '/blogs',
+    'blog/service-spotlight-fire-life-safety-engineering': '/blog/fire-safety-and-compliance-systems',
+}
+
 urlpatterns = [
+    path(old, RedirectView.as_view(url=target, permanent=True)) for old, target in RETIRED_ADDRESSES.items()
+] + [
     path('', home, name='home'),
     path('about-us', about, name='about'),
     path('our-expertise', our_expertise, name='our_expertise'),

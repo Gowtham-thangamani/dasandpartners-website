@@ -299,6 +299,28 @@ class ExpertisePageTests(TestCase):
         self.assertEqual(r['Location'], reverse('our_expertise'))
 
 
+class RetiredAddressTests(TestCase):
+    """Old addresses Google still visits; their content was lost with the old server."""
+
+    def test_retired_addresses_redirect_permanently_to_a_live_page(self):
+        expected = {
+            '/index.html': '/',
+            '/news/january-2025': '/news',
+            '/news/february-2025': '/news',
+            '/news/march-2025': '/news',
+            '/news/april-2025': '/news',
+            '/news/may-2025': '/news',
+            '/news/das-partners-every-milestone-is-powered': '/news',
+            '/blog/economic-engineering-design-smart-projects': '/blogs',
+            '/blog/enhancing-areas-with-the-finest-architectural': '/blogs',
+            '/blog/safe-engineering-design-protecting-lives': '/blogs',
+            '/blog/service-spotlight-fire-life-safety-engineering': '/blog/fire-safety-and-compliance-systems',
+        }
+        for old, target in expected.items():
+            r = self.client.get(old)
+            self.assertEqual((r.status_code, r.get('Location')), (301, target), old)
+
+
 class SyncPostsCommandTests(TestCase):
     """content_posts/*.json -> Blogs rows on deploy (create-only)."""
 
