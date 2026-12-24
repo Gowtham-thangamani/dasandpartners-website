@@ -421,3 +421,40 @@ body.menu-open {
 html {
     scroll-padding-top: 90px;
 }
+
+/* =============================================
+   LOGO SIZE + ALIGNMENT (24 Dec 2026)
+   - Never let the menu squeeze the logo (it shrank to a sliver below ~1400px).
+   - A little bigger, and nudged down 4% because the artwork sits high in the
+     image (empty strip underneath), so it lines up with the menu text.
+   - Laptop widths: tighten the menu so the full logo, every link and
+     "Contact us" fit on one line.
+   ============================================= */
+.navbar-logo { flex-shrink: 0; }
+.logo-image {
+    height: 70px;
+    max-width: none;
+    transform: translateY(4%);
+}
+.logo-link:hover .logo-image { transform: translateY(4%) scale(1.05); }
+.btn-contact { white-space: nowrap; }
+@media (max-width: 1399px) and (min-width: 769px) {
+    .navbar-container { gap: 20px; }
+    .navbar-menu { gap: 0; }
+    .nav-link { padding-left: 10px; padding-right: 10px; }
+    .btn-contact { padding-left: 22px; padding-right: 22px; }
+}
+@media (max-width: 1199px) and (min-width: 769px) {
+    .logo-image { height: 60px; }
+    .nav-link { padding-left: 6px; padding-right: 6px; font-size: 12.5px; letter-spacing: 0.2px; }
+    .btn-contact { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 1024px) and (min-width: 769px) {
+    .logo-image { height: 54px; }
+    .nav-link { padding-left: 4px; padding-right: 4px; font-size: 12px; }
+    .btn-contact { padding-left: 14px; padding-right: 14px; font-size: 12px; }
+    .navbar-container { padding-left: 14px; padding-right: 14px; gap: 10px; }
+}
+@media (max-width: 768px) {
+    .logo-image { height: 56px; }
+}
