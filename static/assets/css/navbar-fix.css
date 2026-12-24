@@ -423,68 +423,49 @@ html {
 }
 
 /* =============================================
-   NEW LOGO (24 Dec 2026): mark from the artwork + tagline as real text
-   underneath (user request: tagline below, at a readable size). The image's own
-   tagline is ~2px at nav size, so it is cropped off and shown as text instead.
-   Image canvas is 922x489; rows 0-412 = mark without its tagline; mark starts at x=62.
+   NEW LOGO (24 Dec 2026): exact artwork, shown large at the top of the page so
+   "Part of DAS International Group" can be read (user request), shrinking back to
+   the normal bar once the page is scrolled (.scrolled is toggled in base.html).
+   Image canvas is 922x489 with ~7% padding, so image height > visible logo height.
    ============================================= */
-.logo-link {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
+.navbar-container { transition: height 0.3s ease; }
+.navbar-logo { flex-shrink: 0; }
+.logo-image { height: 74px; max-width: none; transition: height 0.3s ease, transform 0.3s ease; }
+.fresh-navbar:not(.scrolled) .navbar-container { height: 112px; gap: 24px; }
+.fresh-navbar:not(.scrolled) .logo-image { height: 106px; }
+/* Laptop widths: tighten the menu so the full logo and every link + Contact fit
+   (before this, the logo was squeezed to a sliver below ~1300px). */
+@media (max-width: 1399px) and (min-width: 769px) {
+    .fresh-navbar .navbar-menu { gap: 0; }
+    .fresh-navbar .navbar-menu .nav-link { padding-left: 10px; padding-right: 10px; }
 }
-.logo-image {
-    height: 56px;
-    aspect-ratio: 922 / 412;
-    width: auto;
-    object-fit: cover;
-    object-position: top;
+@media (max-width: 1199px) and (min-width: 769px) {
+    .logo-image { height: 64px; }
+    .fresh-navbar:not(.scrolled) .navbar-container { height: 96px; }
+    .fresh-navbar:not(.scrolled) .logo-image { height: 84px; }
+    .fresh-navbar .navbar-menu .nav-link { padding-left: 6px; padding-right: 6px; font-size: 12.5px; letter-spacing: 0.2px; }
+    .fresh-navbar .btn-contact { padding-left: 18px; padding-right: 18px; }
 }
-.logo-link::after {
-    content: "Part of DAS International Group";
-    display: block;
-    position: relative;
-    z-index: 2;
-    padding-left: 9px;
-    font-size: 10px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: #00894B;
+@media (max-width: 1024px) and (min-width: 769px) {
+    .fresh-navbar:not(.scrolled) .logo-image { height: 72px; }
+    .logo-image { height: 58px; }
+    .fresh-navbar .navbar-menu .nav-link { padding-left: 4px; padding-right: 4px; font-size: 12px; }
+    .fresh-navbar .btn-contact { padding-left: 14px; padding-right: 14px; font-size: 12px; }
+    .fresh-navbar .navbar-container,
+    .fresh-navbar:not(.scrolled) .navbar-container { padding-left: 14px; padding-right: 14px; gap: 10px; }
 }
-@media (max-width: 991px) {
-    .logo-image { height: 46px; }
-    .logo-link::after { font-size: 8.5px; letter-spacing: 0.1em; padding-left: 7px; }
-}
-.footer-logo a {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    text-decoration: none;
-    margin-bottom: 15px;
+@media (max-width: 768px) {
+    .logo-image { height: 60px; }
+    .fresh-navbar:not(.scrolled) .navbar-container { height: 90px; }
+    .fresh-navbar:not(.scrolled) .logo-image { height: 86px; }
 }
 .amazing-footer-section .footer-logo img,
 .footer-logo img {
-    height: 76px;
-    width: auto !important;
-    max-width: none !important;
-    aspect-ratio: 922 / 412;
-    object-fit: cover;
-    object-position: top;
-    margin-bottom: 0 !important;
+    max-width: 280px !important;
+    width: 280px;
+    height: auto;
 }
-.footer-logo a::after {
-    content: "Part of DAS International Group";
-    display: block;
-    padding-left: 11px;
-    font-size: 11px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: #ffffff;
+@media (max-width: 400px) {
+    .amazing-footer-section .footer-logo img,
+    .footer-logo img { max-width: 240px !important; width: 240px; }
 }
