@@ -423,21 +423,68 @@ html {
 }
 
 /* =============================================
-   NEW LOGO (24 Dec 2026): exact artwork everywhere (user choice).
-   Footer logo shown larger so "Part of DAS International Group" can be read.
+   NEW LOGO (24 Dec 2026): mark from the artwork + tagline as real text
+   underneath (user request: tagline below, at a readable size). The image's own
+   tagline is ~2px at nav size, so it is cropped off and shown as text instead.
+   Image canvas is 922x489; rows 0-412 = mark without its tagline; mark starts at x=62.
    ============================================= */
+.logo-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+.logo-image {
+    height: 56px;
+    aspect-ratio: 922 / 412;
+    width: auto;
+    object-fit: cover;
+    object-position: top;
+}
+.logo-link::after {
+    content: "Part of DAS International Group";
+    display: block;
+    position: relative;
+    z-index: 2;
+    padding-left: 9px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #00894B;
+}
+@media (max-width: 991px) {
+    .logo-image { height: 46px; }
+    .logo-link::after { font-size: 8.5px; letter-spacing: 0.1em; padding-left: 7px; }
+}
+.footer-logo a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
 .amazing-footer-section .footer-logo img,
 .footer-logo img {
-    max-width: 250px !important;
-    width: 250px;
-    height: auto;
+    height: 76px;
+    width: auto !important;
+    max-width: none !important;
+    aspect-ratio: 922 / 412;
+    object-fit: cover;
+    object-position: top;
+    margin-bottom: 0 !important;
 }
-@media (max-width: 400px) {
-    .amazing-footer-section .footer-logo img,
-    .footer-logo img { max-width: 220px !important; width: 220px; }
-}
-/* Bigger nav logo (user request 24 Dec 2026). Container is 75px desktop / 65px mobile. */
-.logo-image { height: 74px; }
-@media (max-width: 991px) {
-    .logo-image { height: 60px; }
+.footer-logo a::after {
+    content: "Part of DAS International Group";
+    display: block;
+    padding-left: 11px;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
 }
