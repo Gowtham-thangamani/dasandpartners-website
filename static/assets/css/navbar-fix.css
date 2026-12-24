@@ -458,3 +458,19 @@ html {
 @media (max-width: 768px) {
     .logo-image { height: 56px; }
 }
+
+/* =============================================
+   TABLET MENU (24 Dec 2026)
+   custom.css (old header) hides every .nav-link !important up to 992px, so
+   tablets (769-992px) showed only the logo and Contact us - no links, no menu
+   button. Use the same slide-out menu as phones there, keep Contact us.
+   ============================================= */
+@media (max-width: 992px) and (min-width: 769px) {
+    .navbar-menu { display: none !important; }
+    .navbar-actions { margin-left: auto; }
+    .mobile-toggle {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}

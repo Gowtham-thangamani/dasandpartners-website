@@ -606,8 +606,8 @@
             }
         }
         
-        /* Hide hamburger menu on desktop - Comprehensive Override */
-        @media (min-width: 769px) {
+        /* Hide hamburger menu on desktop - Comprehensive Override (tablets 769-992px use it too: custom.css hides the desktop links there) */
+        @media (min-width: 993px) {
             .das-menu-toggle,
             .das-menu-wrapper,
             .modern-mobile-btn,
@@ -632,8 +632,8 @@
             }
         }
         
-        /* Show hamburger menu only on mobile */
-        @media (max-width: 768px) {
+        /* Show hamburger menu on phones and tablets */
+        @media (max-width: 992px) {
             .das-menu-toggle,
             .modern-mobile-btn,
             .das-menu-toggle.menuShow,
