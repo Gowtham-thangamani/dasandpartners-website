@@ -436,3 +436,8 @@ html {
     .amazing-footer-section .footer-logo img,
     .footer-logo img { max-width: 220px !important; width: 220px; }
 }
+/* Bigger nav logo (user request 24 Dec 2026). Container is 75px desktop / 65px mobile. */
+.logo-image { height: 74px; }
+@media (max-width: 991px) {
+    .logo-image { height: 60px; }
+}
